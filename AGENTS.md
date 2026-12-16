@@ -32,6 +32,8 @@ Two distinct surfaces — do not confuse them:
 
 `rulesets/` holds the branch rulesets of every public repository in the organization, see "Rulesets" in `README.md`. Change the JSON there, not in a repository's settings; `rulesets.sh diff` is read-only, `apply` is the owner's to run.
 
+`policies/` holds the organization's Actions policy and its script in the same way, see "Actions policy" in `README.md`. A workflow that uses `pull_request_target` runs only if its path is in there.
+
 ## Branching model (from CONTRIBUTING.md)
 
 - `develop` is the integration branch for new features. `master` is release.

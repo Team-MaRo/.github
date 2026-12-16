@@ -29,6 +29,17 @@ rulesets/rulesets.sh apply <repository>    # write the differences
 
 It needs the [GitHub CLI](https://cli.github.com/), `jq` and admin access to the repositories. A ruleset that is not in `repos.json` is reported, never deleted.
 
+## Actions policy
+
+GitHub blocks `pull_request_target` in public repositories unless a policy allows it. [`policies/pull-request-target.json`](policies/pull-request-target.json) allows it for `label.yml` only: with `pull_request`, a fork's pull request gets no write access and stays without labels.
+
+```bash
+gh auth refresh -h github.com -s admin:org    # once, the policy belongs to the organization
+policies/policies.sh diff                     # compare, changes nothing
+policies/policies.sh apply                    # write the differences
+gh auth refresh -h github.com -r admin:org    # take the right away again
+```
+
 ## Contributing
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
