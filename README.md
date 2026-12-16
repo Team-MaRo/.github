@@ -18,6 +18,7 @@ Rulesets for a whole organization need a paid plan, so each public repository ha
 | `not-deletable` | `master`, `develop` | no deletion | nobody |
 | `develop` | `develop` | pull request with one approval by a code owner, no force-push, code scanning, code quality | maintainers, `@Team-MaRo/CI` |
 | `master` | `master` | pull request without approval, no force-push, code scanning, code quality | nobody |
+| `tests` | `master`, `develop` | the jobs listed as `checks` in `repos.json` must pass | maintainers, `@Team-MaRo/CI` |
 | `only-master*` | `master`, in a repository without `develop` | like `develop` and `not-deletable` | like `develop` and `not-deletable` |
 
 `master` does not ask for a code owner: nobody can approve their own pull request, so a release would be stuck as soon as it changes a file that `@Team-MaRo/CI` owns too.
@@ -26,6 +27,8 @@ Rulesets for a whole organization need a paid plan, so each public repository ha
 rulesets/rulesets.sh diff                  # compare every repository, changes nothing
 rulesets/rulesets.sh apply <repository>    # write the differences
 ```
+
+`checks` holds the job names exactly as a pull request shows them. Change them together with the workflow: a name that no longer exists blocks every pull request, and a new job is not required until it is listed. Without `checks`, Dependabot's updates merge before the tests have finished.
 
 It needs the [GitHub CLI](https://cli.github.com/), `jq` and admin access to the repositories. A ruleset that is not in `repos.json` is reported, never deleted.
 

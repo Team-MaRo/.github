@@ -18,15 +18,17 @@ if (($# == 0)); then
   set -- $(jq -r '.repos | keys[]' "$dir/repos.json")
 fi
 
-# GitHub returns rules and bypass actors in any order, and fields that cannot be written.
+# GitHub returns rules, checks and bypass actors in any order, and fields that cannot be written.
 normalise() {
   jq -S '{name, target, enforcement, conditions,
     bypass_actors: (.bypass_actors | sort_by(.actor_type, .actor_id)),
-    rules: (.rules | sort_by(.type))}' "$@"
+    rules: (.rules | sort_by(.type) | map(
+      if .type == "required_status_checks"
+      then .parameters.required_status_checks |= sort_by(.context) else . end))}' "$@"
 }
 
 for repo in "$@"; do
-  files=$(jq -r --arg repo "$repo" '.repos[$repo] // [] | .[]' "$dir/repos.json")
+  files=$(jq -r --arg repo "$repo" '.repos[$repo] // empty | .rulesets[], (select(.checks) | "tests")' "$dir/repos.json")
   if [[ -z $files ]]; then
     echo "$repo is not in repos.json" >&2
     exit 1
@@ -38,6 +40,11 @@ for repo in "$@"; do
 
   for file in $files; do
     wanted=$(normalise "$dir/$file.json")
+    # 15368 is GitHub Actions: no other app can report the check.
+    if [[ $file == tests ]]; then
+      wanted=$(jq -S --arg repo "$repo" --slurpfile config "$dir/repos.json" \
+        '.rules[0].parameters.required_status_checks = [$config[0].repos[$repo].checks[] | {context: ., integration_id: 15368}]' <<<"$wanted" | normalise)
+    fi
     name=$(jq -er .name <<<"$wanted") || { echo "$file.json is empty or has no name" >&2; exit 1; }
     wanted_names+="$name"$'\n'
     id=$(awk -F'\t' -v name="$name" '$2 == name { print $1; exit }' <<<"$existing")

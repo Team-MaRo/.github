@@ -1,23 +1,111 @@
 {
   "owner": "Team-MaRo",
   "repos": {
-    ".github": ["only-master", "only-master-not-deletable"],
-    "cc-statusline": ["develop", "master", "not-deletable"],
-    "claude-plugins": ["develop", "master", "not-deletable"],
-    "d3strukt0r-portfolio": ["develop", "master", "not-deletable"],
-    "docker-bungeecord": ["only-master", "only-master-not-deletable"],
-    "docker-spigot": ["only-master", "only-master-not-deletable"],
-    "dotfiles": ["only-master-signed", "only-master-not-deletable"],
-    "homebrew-tap": ["only-master", "only-master-not-deletable"],
-    "infrastructure": ["only-master-signed", "only-master-not-deletable"],
-    "jw-bible-crossref-graph": ["develop", "master", "not-deletable"],
-    "mc-server-init": ["develop", "master", "not-deletable"],
-    "nix-utils": ["only-master-signed", "only-master-not-deletable"],
-    "spigot-build": ["only-master", "only-master-not-deletable"],
-    "thunderbird-formatted-source": ["master", "not-deletable"],
-    "vagrant-debian-docker": ["develop", "master", "not-deletable"],
-    "votifier-client-php": ["develop", "master", "not-deletable"],
-    "weleda-webcenter-text-export": ["develop", "master", "not-deletable"],
-    "wundexpertinplus": ["develop", "master", "not-deletable"]
+    ".github": { "rulesets": ["only-master", "only-master-not-deletable"] },
+    "cc-statusline": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "test",
+        "nix"
+      ]
+    },
+    "claude-plugins": { "rulesets": ["develop", "master", "not-deletable"] },
+    "d3strukt0r-portfolio": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Lint, typecheck, test, build",
+        "Trivy (image scan)"
+      ]
+    },
+    "docker-bungeecord": {
+      "rulesets": ["only-master", "only-master-not-deletable"],
+      "checks": [
+        "Build bungeecord:latest (amd64)",
+        "Build bungeecord:latest (arm64)"
+      ]
+    },
+    "docker-spigot": {
+      "rulesets": ["only-master", "only-master-not-deletable"],
+      "checks": [
+        "Build spigot:latest (amd64)",
+        "Build spigot:latest (arm64)"
+      ]
+    },
+    "dotfiles": { "rulesets": ["only-master-signed", "only-master-not-deletable"] },
+    "homebrew-tap": { "rulesets": ["only-master", "only-master-not-deletable"] },
+    "infrastructure": { "rulesets": ["only-master-signed", "only-master-not-deletable"] },
+    "jw-bible-crossref-graph": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Format",
+        "Clippy",
+        "Build & test (ubuntu-latest)",
+        "Build & test (macos-latest)",
+        "Build & test (windows-latest)"
+      ]
+    },
+    "mc-server-init": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Build (amd64)",
+        "Build (arm64)"
+      ]
+    },
+    "nix-utils": {
+      "rulesets": ["only-master-signed", "only-master-not-deletable"],
+      "checks": [
+        "Flake check + build"
+      ]
+    },
+    "spigot-build": {
+      "rulesets": ["only-master", "only-master-not-deletable"],
+      "checks": [
+        "Build Spigot latest"
+      ]
+    },
+    "thunderbird-formatted-source": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Lint, typecheck, test, package",
+        "Test in Betterbird (release)",
+        "Test in Betterbird (previous)"
+      ]
+    },
+    "vagrant-debian-docker": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Lint & validate"
+      ]
+    },
+    "votifier-client-php": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Code style & PHP compatibility",
+        "Test on PHP v7.1",
+        "Test on PHP v7.2",
+        "Test on PHP v7.3",
+        "Test on PHP v7.4",
+        "Test on PHP v8",
+        "Test on PHP v8.1",
+        "Test on PHP v8.2",
+        "Test on PHP v8.3",
+        "Test on PHP v8.4",
+        "Test on PHP v8.5"
+      ]
+    },
+    "weleda-webcenter-text-export": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Lint, typecheck, test, build",
+        "Trivy (image scan)"
+      ]
+    },
+    "wundexpertinplus": {
+      "rulesets": ["develop", "master", "not-deletable"],
+      "checks": [
+        "Lint, typecheck, test, build",
+        "Trivy (image scan)"
+      ]
+    }
   }
 }
