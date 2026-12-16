@@ -9,6 +9,26 @@ My personal .github
 
 All my community docs as fallback for all my projects that don't have one.
 
+## Rulesets
+
+Rulesets for a whole organization need a paid plan, so each public repository has its own. [`rulesets/`](rulesets) holds them once: one JSON file per ruleset, and [`repos.json`](rulesets/repos.json) says which repository gets which.
+
+| File | Branch | Rules | Who can bypass |
+| --- | --- | --- | --- |
+| `not-deletable` | `master`, `develop` | no deletion | nobody |
+| `develop` | `develop` | pull request with one approval by a code owner, no force-push, code scanning, code quality | maintainers, `@Team-MaRo/CI` |
+| `master` | `master` | pull request without approval, no force-push, code scanning, code quality | nobody |
+| `only-master*` | `master`, in a repository without `develop` | like `develop` and `not-deletable` | like `develop` and `not-deletable` |
+
+`master` does not ask for a code owner: nobody can approve their own pull request, so a release would be stuck as soon as it changes a file that `@Team-MaRo/CI` owns too.
+
+```bash
+rulesets/rulesets.sh diff                  # compare every repository, changes nothing
+rulesets/rulesets.sh apply <repository>    # write the differences
+```
+
+It needs the [GitHub CLI](https://cli.github.com/), `jq` and admin access to the repositories. A ruleset that is not in `repos.json` is reported, never deleted.
+
 ## Contributing
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.

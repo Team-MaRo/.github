@@ -25,9 +25,12 @@ Two distinct surfaces — do not confuse them:
 
 - `dependabot-automerge.yml` — auto-approves + enables auto-merge for Dependabot PRs, but only when `github.repository == 'Team-MaRo/.github'`. Hard-coded repo guard; if forking or renaming, update the conditional.
 - `dependabot-validate.yml` — validates `dependabot.yml` on push/PR touching it, sticky-comments result.
-- `greetings.yml` — first-interaction welcome on new issues/PRs.
 - `label.yml` — runs `actions/labeler` on every PR.
 - `stale.yml` — daily cron, only acts on issues/PRs labeled `awaiting-feedback` or `awaiting-answers`; exempts `awaiting-approval` and `work-in-progress`.
+
+## Rulesets
+
+`rulesets/` holds the branch rulesets of every public repository in the organization, see "Rulesets" in `README.md`. Change the JSON there, not in a repository's settings; `rulesets.sh diff` is read-only, `apply` is the owner's to run.
 
 ## Branching model (from CONTRIBUTING.md)
 

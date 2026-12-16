@@ -1,0 +1,23 @@
+{
+  "owner": "Team-MaRo",
+  "repos": {
+    ".github": ["only-master", "only-master-not-deletable"],
+    "cc-statusline": ["develop", "master", "not-deletable"],
+    "claude-plugins": ["develop", "master", "not-deletable"],
+    "d3strukt0r-portfolio": ["develop", "master", "not-deletable"],
+    "docker-bungeecord": ["only-master", "only-master-not-deletable"],
+    "docker-spigot": ["only-master", "only-master-not-deletable"],
+    "dotfiles": ["only-master-signed", "only-master-not-deletable"],
+    "homebrew-tap": ["only-master", "only-master-not-deletable"],
+    "infrastructure": ["only-master-signed", "only-master-not-deletable"],
+    "jw-bible-crossref-graph": ["develop", "master", "not-deletable"],
+    "mc-server-init": ["develop", "master", "not-deletable"],
+    "nix-utils": ["only-master-signed", "only-master-not-deletable"],
+    "spigot-build": ["only-master", "only-master-not-deletable"],
+    "thunderbird-formatted-source": ["master", "not-deletable"],
+    "vagrant-debian-docker": ["develop", "master", "not-deletable"],
+    "votifier-client-php": ["develop", "master", "not-deletable"],
+    "weleda-webcenter-text-export": ["develop", "master", "not-deletable"],
+    "wundexpertinplus": ["develop", "master", "not-deletable"]
+  }
+}
