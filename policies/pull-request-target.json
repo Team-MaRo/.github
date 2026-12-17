@@ -1,6 +1,6 @@
 {
   "id": 33583,
-  "name": "Allow pull_request_target for labeler",
+  "name": "Allow pull_request_target for labeler and Homebrew bottles",
   "source": "Team-MaRo",
   "enforcement": "active",
   "conditions": {
@@ -19,7 +19,8 @@
     "workflow_path": {
       "exclude": [],
       "include": [
-        ".github/workflows/label.yml"
+        ".github/workflows/label.yml",
+        ".github/workflows/publish.yml"
       ]
     }
   },

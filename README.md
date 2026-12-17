@@ -34,7 +34,7 @@ It needs the [GitHub CLI](https://cli.github.com/), `jq` and admin access to the
 
 ## Actions policy
 
-GitHub blocks `pull_request_target` in public repositories unless a policy allows it. [`policies/pull-request-target.json`](policies/pull-request-target.json) allows it for `label.yml` only: with `pull_request`, a fork's pull request gets no write access and stays without labels.
+GitHub blocks `pull_request_target` in public repositories unless a policy allows it. [`policies/pull-request-target.json`](policies/pull-request-target.json) allows it for two workflows. `label.yml`: with `pull_request`, a fork's pull request gets no write access and stays without labels. `publish.yml` in `homebrew-tap`: it publishes a formula's bottles once a pull request has the label `pr-pull`.
 
 ```bash
 gh auth refresh -h github.com -s admin:org    # once, the policy belongs to the organization
