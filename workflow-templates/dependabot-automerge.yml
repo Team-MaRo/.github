@@ -1,0 +1,12 @@
+name: Dependabot Auto-Merge
+
+on: [pull_request]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  auto-merge:
+    uses: Team-MaRo/.github/.github/workflows/dependabot-automerge.yml@master
+    secrets:
+      GH_PAT: ${{ secrets.GH_PAT }}

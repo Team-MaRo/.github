@@ -1,0 +1,5 @@
+{
+  "name": "Dependabot Auto-Merge",
+  "description": "Merges Dependabot's minor, patch and flake.lock updates once the tests pass",
+  "iconName": "octicon git-merge"
+}

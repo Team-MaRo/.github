@@ -1,0 +1,19 @@
+name: Update Docker Hub Description
+
+on:
+  push:
+    branches: [$default-branch]
+    paths:
+      - .github/workflows/dockerhub-description.yml
+      - README.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  description:
+    uses: Team-MaRo/.github/.github/workflows/dockerhub-description.yml@master
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DOCKERHUB_USER_TOKEN: ${{ secrets.DOCKERHUB_USER_TOKEN }}

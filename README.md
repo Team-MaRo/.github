@@ -9,6 +9,37 @@ My personal .github
 
 All my community docs as fallback for all my projects that don't have one.
 
+## Shared workflows
+
+[`.github/workflows/`](.github/workflows) holds the workflows that are the same in every repository. A repository only keeps a small file with the triggers, the permissions and the secrets, which calls them:
+
+```yaml
+jobs:
+  label:
+    uses: Team-MaRo/.github/.github/workflows/label.yml@master
+```
+
+| Workflow | What it does |
+| --- | --- |
+| `label.yml` | labels pull requests by the repository's `.github/labeler.yml`, from forks too |
+| `stale.yml` | marks and closes what waits for its author: only with the label `awaiting-feedback` or `awaiting-answers`, which you set by hand. It goes away when the author comments |
+| `dependabot-validate.yml` | checks `.github/dependabot.yml`, with the result in the job summary |
+| `dependabot-automerge.yml` | approves Dependabot's minor and patch updates, and nix updates that only change `flake.lock`, and merges them once the tests pass. Not in private repositories, which have no branch rules; in repositories with the topic `thunderbird-addon`, not the packages that run inside the add-on |
+| `dockerhub-description.yml` | copies the README to Docker Hub |
+| `bump-pnpm-hash.yml` | updates `pnpmDeps.hash` in `flake.nix` after a change to `pnpm-lock.yaml` |
+
+[`actions/scripts/`](actions/scripts) puts the shared scripts on the `PATH` of a job: `uses: Team-MaRo/.github/actions/scripts@master`, then for example `summarize-step.sh "Lint" pnpm run lint`.
+
+`bump-pnpm-hash.sh` also works by hand, on Linux with Nix, in the root of a repository:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Team-MaRo/.github/master/actions/scripts/bump-pnpm-hash.sh)
+```
+
+For a new repository, the small files are in [`workflow-templates/`](workflow-templates): GitHub offers them there under Actions > New workflow. They are copied once, so a new trigger, permission or secret has to be added to the template and to every repository.
+
+A change here reaches every repository with its next run. A called workflow never gets more permissions than the small file grants.
+
 ## Rulesets
 
 Rulesets for a whole organization need a paid plan, so each public repository has its own. [`rulesets/`](rulesets) holds them once: one JSON file per ruleset, and [`repos.json`](rulesets/repos.json) says which repository gets which.
@@ -31,6 +62,19 @@ rulesets/rulesets.sh apply <repository>    # write the differences
 `checks` holds the job names exactly as a pull request shows them. Change them together with the workflow: a name that no longer exists blocks every pull request, and a new job is not required until it is listed. Without `checks`, Dependabot's updates merge before the tests have finished.
 
 It needs the [GitHub CLI](https://cli.github.com/), `jq` and admin access to the repositories. A ruleset that is not in `repos.json` is reported, never deleted.
+
+## Labels
+
+[`labels/labels.json`](labels/labels.json) holds the labels that every repository has. The script asks GitHub for the repositories, so a new one is included without adding it anywhere; archived ones and forks are left out.
+
+```bash
+labels/labels.sh diff                  # compare every repository, changes nothing
+labels/labels.sh apply <repository>    # create and update, without a name everywhere
+```
+
+Run it for every new repository: Dependabot does not create the label `dependabot :robot:` from `dependabot.yml`, it complains that it is missing.
+
+It never deletes a label: a repository can have more of its own, for example those in its `.github/labeler.yml`.
 
 ## Actions policy
 

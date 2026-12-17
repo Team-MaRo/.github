@@ -1,0 +1,5 @@
+{
+  "name": "Bump pnpmDeps.hash",
+  "description": "Updates the hash in flake.nix after a change to pnpm-lock.yaml",
+  "iconName": "octicon sync"
+}
