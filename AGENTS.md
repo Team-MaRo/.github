@@ -25,6 +25,8 @@ Two distinct surfaces — do not confuse them:
 
 The workflows here are shared: every repository of the organization calls them with `workflow_call`, see "Shared workflows" in `README.md`. Where they also have triggers of their own, those are for this repository. **A change reaches every repository at once**: never put a repository's name into them, and never check out or run a pull request's code in `label.yml`, which runs on `pull_request_target`. A new permission or secret has to be added to the small file in every repository too.
 
+`keepalive.yml` runs only here: it switches scheduled workflows back on that GitHub switched off for inactivity, in every repository, and keeps this repository active with an empty commit after 50 quiet days.
+
 ## Rulesets
 
 `rulesets/` holds the branch rulesets of every public repository in the organization, see "Rulesets" in `README.md`. Change the JSON there, not in a repository's settings; `rulesets.sh diff` is read-only, `apply` is the owner's to run.

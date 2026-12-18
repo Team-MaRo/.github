@@ -28,6 +28,8 @@ jobs:
 | `dockerhub-description.yml` | copies the README to Docker Hub |
 | `bump-pnpm-hash.yml` | updates `pnpmDeps.hash` in `flake.nix` after a change to `pnpm-lock.yaml` |
 
+[`keepalive.yml`](.github/workflows/keepalive.yml) runs only here, once a day: GitHub switches a repository's scheduled workflows off after 60 days without activity, and it switches them back on in every repository of the organization, so no repository needs a keepalive commit of its own. After 50 days without a commit, it also pushes an empty commit here, or it would switch itself off.
+
 [`actions/scripts/`](actions/scripts) puts the shared scripts on the `PATH` of a job: `uses: Team-MaRo/.github/actions/scripts@master`, then for example `summarize-step.sh "Lint" pnpm run lint`.
 
 `bump-pnpm-hash.sh` also works by hand, on Linux with Nix, in the root of a repository:
