@@ -5,8 +5,6 @@ on:
     secrets:
       DOCKERHUB_TOKEN:
         required: false
-      DOCKERHUB_USER_TOKEN:
-        required: false
 
 permissions:
   contents: read
@@ -18,9 +16,8 @@ jobs:
     # https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax#example-using-secrets
 
     env:
-      # Where the push uses an organization's token, a user's token is needed here: see the password below.
-      dockerhub_username: ${{ vars.DOCKERHUB_USER_USERNAME || vars.DOCKERHUB_USERNAME }}
-      dockerhub_token: ${{ secrets.DOCKERHUB_USER_TOKEN || secrets.DOCKERHUB_TOKEN }}
+      dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
+      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
 
     steps:
       - name: Checkout
