@@ -9,7 +9,7 @@
         "nix"
       ]
     },
-    "claude-plugins": { "rulesets": ["only-master", "only-master-not-deletable"] },
+    "claude-plugins": { "rulesets": ["develop", "master", "not-deletable"] },
     "d3strukt0r-portfolio": {
       "rulesets": ["develop", "master", "not-deletable"],
       "checks": [
