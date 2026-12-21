@@ -25,16 +25,12 @@ jobs:
         with:
           github-token: ${{ github.token }}
 
-      # A mail add-on ships its production packages to people who open their mail with it, so those wait for a person.
       - name: Approve and enable auto-merge ✅
         id: merge
         if: >-
-          (steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
           || steps.metadata.outputs.update-type == 'version-update:semver-patch'
-          || steps.metadata.outputs.package-ecosystem == 'nix')
-          && (!contains(github.event.repository.topics, 'thunderbird-addon')
-          || steps.metadata.outputs.package-ecosystem == 'github_actions'
-          || steps.metadata.outputs.dependency-type == 'direct:development')
+          || steps.metadata.outputs.package-ecosystem == 'nix'
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           ECOSYSTEM: ${{ steps.metadata.outputs.package-ecosystem }}

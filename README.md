@@ -24,7 +24,7 @@ jobs:
 | `label.yml` | labels pull requests by the repository's `.github/labeler.yml`, from forks too |
 | `stale.yml` | marks and closes what waits for its author: only with the label `awaiting-feedback` or `awaiting-answers`, which you set by hand. It goes away when the author comments |
 | `dependabot-validate.yml` | checks `.github/dependabot.yml`, with the result in the job summary |
-| `dependabot-automerge.yml` | approves Dependabot's minor and patch updates, and nix updates that only change `flake.lock`, and merges them once the tests pass. Not in private repositories, which have no branch rules; in repositories with the topic `thunderbird-addon`, not the packages that run inside the add-on. An update it does not merge asks the users on the last `*` line of the target branch's CODEOWNERS for a review |
+| `dependabot-automerge.yml` | approves Dependabot's minor and patch updates, and nix updates that only change `flake.lock`, and merges them once the tests pass. Not in private repositories, which have no branch rules. An update it does not merge asks the users on the last `*` line of the target branch's CODEOWNERS for a review |
 | `dockerhub-description.yml` | copies the README to Docker Hub |
 | `bump-pnpm-hash.yml` | updates `pnpmDeps.hash` in `flake.nix` after a change to `pnpm-lock.yaml` |
 
