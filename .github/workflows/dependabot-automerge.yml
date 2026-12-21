@@ -45,7 +45,7 @@ jobs:
           if [ "$(gh pr view "$PR_URL" --json reviewDecision --jq .reviewDecision)" != "APPROVED" ]; then
             gh pr review --approve "$PR_URL"
           fi
-          gh pr merge --auto --merge "$PR_URL"
+          gh pr merge --auto --rebase "$PR_URL"
           echo "merged=true" >> "$GITHUB_OUTPUT"
 
       # Only an update that waits for a person asks one: the users on the last `*` line of the target
