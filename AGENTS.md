@@ -14,7 +14,7 @@ Two distinct surfaces — do not confuse them:
 
 - **Repo root** (`README.md`, `LICENSE.txt`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `FEATURE_OR_BUG.md`, `.editorconfig`) — community-health docs, served as defaults to other repos.
 - **`.github/` subdirectory** — config/automation for *this* repo only (does NOT propagate as defaults):
-  - `CODEOWNERS` — `@D3strukt0r` default; the files Dependabot updates are also owned by `@Team-MaRo/CI` so the bot's auto-approval satisfies the code-owner requirement.
+  - `CODEOWNERS` — `@D3strukt0r` default; the files Dependabot updates are owned by `@Team-MaRo/CI` alone, so the bot's auto-approval satisfies the code-owner requirement and no person is asked; an update that waits for a person asks the `*` owner (`dependabot-automerge.yml`).
   - `dependabot.yml` — github-actions ecosystem, grouped (all updates into one PR), weekly Monday schedule
   - `labeler.yml` — rules for `actions/labeler`
   - `ISSUE_TEMPLATE/` — bug + feature forms, `config.yml` disables blank issues

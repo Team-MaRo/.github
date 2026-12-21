@@ -54,7 +54,7 @@ Rulesets for a whole organization need a paid plan, so each public repository ha
 | `tests` | `master`, `develop` | the jobs listed as `checks` in `repos.json` must pass | maintainers, `@Team-MaRo/CI` |
 | `only-master*` | `master`, in a repository without `develop` | like `develop` and `not-deletable` | like `develop` and `not-deletable` |
 
-`master` does not ask for a code owner: nobody can approve their own pull request, so a release would be stuck as soon as it changes a file that `@Team-MaRo/CI` owns too.
+`master` does not ask for a code owner: nobody can approve their own pull request, so a release would be stuck as soon as it changes a file that `@Team-MaRo/CI` owns.
 
 ```bash
 rulesets/rulesets.sh diff                  # compare every repository, changes nothing
