@@ -27,6 +27,7 @@ jobs:
 
       # A mail add-on ships its production packages to people who open their mail with it, so those wait for a person.
       - name: Approve and enable auto-merge ✅
+        id: merge
         if: >-
           (steps.metadata.outputs.update-type == 'version-update:semver-minor'
           || steps.metadata.outputs.update-type == 'version-update:semver-patch'
@@ -49,3 +50,30 @@ jobs:
             gh pr review --approve "$PR_URL"
           fi
           gh pr merge --auto --merge "$PR_URL"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+      # Only an update that waits for a person asks one: the users on the last `*` line of the target
+      # branch's CODEOWNERS. The dependency files belong to the CI team (the bot) alone. Also after a
+      # failed approval or merge, so a broken automatic path still reaches a person.
+      - name: Ask the project's owner to review 👀
+        if: ${{ !cancelled() && steps.merge.outputs.merged != 'true' }}
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          owners=""
+          for path in .github/CODEOWNERS CODEOWNERS docs/CODEOWNERS; do
+            if file=$(gh api "repos/$REPO/contents/$path?ref=$BASE" -H 'Accept: application/vnd.github.raw' 2>/dev/null); then
+              owners=$(printf '%s\n' "$file" | awk '$1 == "*" { line = $0 } END { n = split(line, f); for (i = 2; i <= n; i++) print f[i] }' | grep -v / | sed 's/^@//')
+              break
+            fi
+          done
+          if [ -z "$owners" ]; then
+            echo "::notice::No user on the CODEOWNERS '*' line, so nobody is asked."
+            exit 0
+          fi
+          for owner in $owners; do
+            gh pr edit "$PR_URL" --add-reviewer "$owner"
+          done
