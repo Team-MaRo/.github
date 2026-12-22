@@ -54,7 +54,7 @@ jobs:
       - name: Ask the project's owner to review 👀
         if: ${{ !cancelled() && steps.merge.outputs.merged != 'true' }}
         env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
           BASE: ${{ github.event.pull_request.base.ref }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
@@ -70,6 +70,9 @@ jobs:
             echo "::notice::No user on the CODEOWNERS '*' line, so nobody is asked."
             exit 0
           fi
+          # Not "gh pr edit": it first reads who has been asked already, and for the CI team that takes a permission on
+          # the organization. Asking the same person again changes nothing.
           for owner in $owners; do
-            gh pr edit "$PR_URL" --add-reviewer "$owner"
+            gh api --silent "repos/$REPO/pulls/$PR_NUMBER/requested_reviewers" -f "reviewers[]=$owner" \
+              || echo "::warning::$owner could not be asked for a review."
           done
