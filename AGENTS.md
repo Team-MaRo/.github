@@ -29,7 +29,7 @@ The workflows here are shared: every repository of the organization calls them w
 
 ## Rulesets
 
-`rulesets/` holds the branch rulesets of every public repository in the organization, see "Rulesets" in `README.md`. Change the JSON there, not in a repository's settings; `rulesets.sh diff` is read-only, `apply` is the owner's to run.
+`rulesets/` holds the branch and tag rulesets of every public repository in the organization, see "Rulesets" in `README.md`. Change the JSON there, not in a repository's settings; `rulesets.sh diff` is read-only, `apply` is the owner's to run.
 
 `labels/` holds the labels every repository has and its script in the same way, see "Labels" in `README.md`.
 

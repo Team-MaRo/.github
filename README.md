@@ -46,13 +46,14 @@ A change here reaches every repository with its next run. A called workflow neve
 
 Rulesets for a whole organization need a paid plan, so each public repository has its own. [`rulesets/`](rulesets) holds them once: one JSON file per ruleset, and [`repos.json`](rulesets/repos.json) says which repository gets which.
 
-| File | Branch | Rules | Who can bypass |
+| File | Branch or tag | Rules | Who can bypass |
 | --- | --- | --- | --- |
 | `not-deletable` | `master`, `develop` | no deletion | nobody |
 | `develop` | `develop` | pull request with one approval by a code owner, no force-push, code scanning, code quality | maintainers, `@Team-MaRo/CI` |
 | `master` | `master` | pull request without approval, no force-push, code scanning, code quality | nobody |
 | `tests` | `master`, `develop` | the jobs listed as `checks` in `repos.json` must pass | maintainers, `@Team-MaRo/CI` |
 | `only-master*` | `master`, in a repository without `develop` | like `develop` and `not-deletable` | like `develop` and `not-deletable` |
+| `tags` | every tag, in the libraries | no moving, no deletion | admins |
 
 `master` does not ask for a code owner: nobody can approve their own pull request, so a release would be stuck as soon as it changes a file that `@Team-MaRo/CI` owns.
 
@@ -60,6 +61,10 @@ Rulesets for a whole organization need a paid plan, so each public repository ha
 rulesets/rulesets.sh diff                  # compare every repository, changes nothing
 rulesets/rulesets.sh apply <repository>    # write the differences
 ```
+
+`tags` keeps a published version what it was: Packagist refuses a moved tag, but whoever installs straight from GitHub gets whatever the tag points to. Moving and deleting are blocked together, because a tag that can be deleted can be created again on another commit. A broken release is fixed with a new version. An admin can still delete a tag, for example after malware got into a release.
+
+GitHub's [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases) would go one step further and could be enabled as well: the name of a released tag can then never be used again, not even by an admin. They are a setting of the repository or the organization ("Releases"), not a ruleset, and only cover releases published after enabling them.
 
 `checks` holds the job names exactly as a pull request shows them. Change them together with the workflow: a name that no longer exists blocks every pull request, and a new job is not required until it is listed. Without `checks`, Dependabot's updates merge before the tests have finished.
 

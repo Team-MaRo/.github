@@ -78,7 +78,7 @@
       ]
     },
     "votifier-client-php": {
-      "rulesets": ["develop", "master", "not-deletable"],
+      "rulesets": ["develop", "master", "not-deletable", "tags"],
       "checks": [
         "Code style & PHP compatibility",
         "Test on PHP v7.1",
